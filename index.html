@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Physics Mock Test - Part 9</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3e5f5; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #4a148c, #7b1fa2); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #e1befe; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ce93d8; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #4a148c; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #f3e5f5; border-color: #4a148c; }
+        #submit-btn { width: 100%; padding: 15px; background: #4a148c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #4a148c; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #4a148c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Physics Paper-2: Part 9</h1>
+        <p>Modern Physics & Energy Sources - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #4a148c; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Physics Part 9 Results</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Who discovered Electrons? | ఎలక్ట్రాన్లను కనుగొన్నది ఎవరు?", options: ["J.J. Thomson | జే.జే. థామ్సన్", "Ernest Rutherford", "James Chadwick", "Niels Bohr"], correct: 0 },
+        { q: "2. The center of an atom which contains protons and neutrons is: | ప్రోటాన్లు మరియు న్యూట్రాన్లు ఉండే పరమాణు కేంద్రభాగాన్ని ఏమంటారు?", options: ["Electron cloud", "Nucleus | కేంద్రకం", "Orbit", "Valence shell"], correct: 1 },
+        { q: "3. Atoms of the same element with different mass numbers are: | ఒకే పరమాణు సంఖ్య ఉండి, వేర్వేరు ద్రవ్యరాశి సంఖ్యలు గల పరమాణువులను ఏమంటారు?", options: ["Isobars", "Isotopes | ఐసోటోపులు", "Isotones", "Isomers"], correct: 1 },
+        { q: "4. The process by which the Sun produces energy is: | సూర్యుడు ఏ ప్రక్రియ ద్వారా శక్తిని ఉత్పత్తి చేస్తాడు?", options: ["Nuclear Fission | కేంద్రక విచ్ఛిత్తి", "Nuclear Fusion | కేంద్రక సంలీనం", "Combustion", "Chemical reaction"], correct: 1 },
+        { q: "5. Which device is used to measure radioactivity? | రేడియోధార్మికతను కొలిచే పరికరం ఏది?", options: ["Barometer", "G.M. Counter | జి.ఎమ్. కౌంటర్", "Ammeter", "Seismograph"], correct: 1 },
+        { q: "6. Which of the following is a renewable energy source? | క్రింది వాటిలో పునరుద్ధరించదగిన శక్తి వనరు ఏది?", options: ["Coal | బొగ్గు", "Natural Gas", "Solar Energy | సౌర శక్తి", "Petroleum"], correct: 2 },
+        { q: "7. Radioactive Carbon-14 is used for: | రేడియోధార్మిక కార్బన్-14 ను దేనికోసం ఉపయోగిస్తారు?", options: ["Treating cancer", "Carbon dating (Age of fossils) | శిలాజాల వయస్సును నిర్ణయించడానికి", "Generating power", "Nuclear weapons"], correct: 1 },
+        { q: "8. The 'Photoelectric Effect' was explained by: | 'కాంతి విద్యుత్ ప్రభావాన్ని' వివరించినది ఎవరు?", options: ["Newton", "Albert Einstein | ఆల్బర్ట్ ఐన్‌స్టీన్", "Maxwell", "Hertz"], correct: 1 },
+        { q: "9. Semiconductors like Silicon are used in: | సిలికాన్ వంటి అర్ధవాహకాలను ఎక్కడ ఉపయోగిస్తారు?", options: ["Solar cells", "Transistors", "Computer chips", "All of the above | పైవన్నీ"], correct: 3 },
+        { q: "10. In a Nuclear Reactor, graphite is used as a: | కేంద్రక రియాక్టర్‌లో గ్రాఫైట్‌ను దేనిగా వాడతారు?", options: ["Fuel", "Moderator | మోడరేటర్", "Coolant", "Control rod"], correct: 1 },
+        { q: "11. Which radiation has the highest penetrating power? | ఏ వికిరణానికి చొచ్చుకుపోయే సామర్థ్యం అత్యధికంగా ఉంటుంది?", options: ["Alpha rays", "Beta rays", "Gamma rays | గామా కిరణాలు", "X-rays"], correct: 2 },
+        { q: "12. Atom bomb is based on the principle of: | పరమాణు బాంబు ఏ సూత్రంపై ఆధారపడి పనిచేస్తుంది?", options: ["Nuclear Fusion", "Uncontrolled Nuclear Fission | అనియంత్రిత కేంద్రక విచ్ఛిత్తి", "Chemical explosion", "Radioactivity"], correct: 1 },
+        { q: "13. What is the main component of Biogas? | బయోగ్యాస్‌లో ఉండే ప్రధాన వాయువు ఏది?", options: ["Hydrogen", "Methane | మీథేన్", "Ethane", "Carbon dioxide"], correct: 1 },
+        { q: "14. LASER stands for: | LASER అనగా పూర్తి రూపం ఏమిటి?", options: ["Light Amplification by Stimulated Emission of Radiation | Light Amplification by Stimulated Emission of Radiation", "Light Absorption by Solar Energy", "Long Wave Signal Emission", "None"], correct: 0 },
+        { q: "15. Which mirror is used in Solar Cookers to concentrate heat? | ఉష్ణాన్ని కేంద్రీకరించడానికి సోలార్ కుక్కర్లలో ఏ దర్పణాన్ని వాడతారు?", options: ["Convex mirror", "Concave mirror | పుటాకార దర్పణం", "Plane mirror", "None"], correct: 1 },
+        { q: "16. X-rays were discovered by: | X-కిరణాలను కనుగొన్నది ఎవరు?", options: ["Madam Curie", "Roentgen | రాంట్‌జన్", "Becquerel", "Rutherford"], correct: 1 },
+        { q: "17. The energy of an electron in an orbit is: | కక్ష్యలో ఎలక్ట్రాన్ శక్తి ఎలా ఉంటుంది?", options: ["Zero", "Quantized | క్వాంటం చేయబడింది (స్థిరంగా ఉంటుంది)", "Infinite", "Variable"], correct: 1 },
+        { q: "18. Which isotope of Uranium is used as fuel in nuclear reactors? | యురేనియం ఏ ఐసోటోపును కేంద్రక రియాక్టర్లలో ఇంధనంగా వాడతారు?", options: ["U-238", "U-235 | U-235", "U-234", "U-239"], correct: 1 },
+        { q: "19. P-type and N-type materials are related to: | P-రకం మరియు N-రకం పదార్థాలు దేనికి సంబంధించినవి?", options: ["Conductors", "Semiconductors | అర్ధవాహకాలు", "Insulators", "Superconductors"], correct: 1 },
+        { q: "20. The first artificial satellite launched by India is: | భారతదేశం ప్రయోగించిన మొదటి కృత్రిమ ఉపగ్రహం ఏది?", options: ["Rohini", "Aryabhatta | ఆర్యభట్ట", "Bhaskara", "INSAT"], correct: 1 },
+        { q: "21. Radioactivity was discovered by: | రేడియోధార్మికతను కనుగొన్నది ఎవరు?", options: ["Marie Curie", "Henri Becquerel | హెన్రీ బెకెరెల్", "Rutherford", "Soddy"], correct: 1 },
+        { q: "22. Which particle is emitted in Beta decay? | బీటా క్షయంలో ఏ కణం విడుదలవుతుంది?", options: ["Helium nucleus", "Electron | ఎలక్ట్రాన్", "Proton", "Neutron"], correct: 1 },
+        { q: "23. Geothermal energy is obtained from: | భూతాప శక్తి (Geothermal energy) దేని నుండి లభిస్తుంది?", options: ["Sun", "Interior of the Earth | భూమి అంతర్భాగం", "Wind", "Tides"], correct: 1 },
+        { q: "24. Silicon and Germanium are examples of: | సిలికాన్ మరియు జెర్మేనియం దేనికి ఉదాహరణలు?", options: ["Metals", "Semiconductors | అర్ధవాహకాలు", "Non-metals", "Gases"], correct: 1 },
+        { q: "25. Who proposed the Planetary model of an atom? | పరమాణు గ్రహ మండల నమూనాను ప్రతిపాదించినది ఎవరు?", options: ["Thomson", "Rutherford | రూథర్‌ఫర్డ్", "Bohr", "Dalton"], correct: 1 },
+        { q: "26. Wind energy is converted into electrical energy using: | పవన శక్తిని విద్యుత్ శక్తిగా మార్చేది ఏది?", options: ["Generator", "Wind Turbine | పవన టర్బైన్", "Motor", "Solar panel"], correct: 1 },
+        { q: "27. Fossil fuels are formed from: | శిలాజ ఇంధనాలు దేని నుండి తయారవుతాయి?", options: ["Rocks", "Dead remains of organisms | జీవుల మృత అవశేషాలు", "Volcanoes", "None"], correct: 1 },
+        { q: "28. An LED emits light when: | LED ఎప్పుడు కాంతిని విడుదల చేస్తుంది?", options: ["Forward biased | పురోగమన బయాస్ లో ఉన్నప్పుడు", "Reverse biased", "Switch is off", "Heated"], correct: 0 },
+        { q: "29. Hydrogen bomb works on the principle of: | హైడ్రోజన్ బాంబు ఏ సూత్రంపై పనిచేస్తుంది?", options: ["Nuclear Fission", "Nuclear Fusion | కేంద్రక సంలీనం", "Chemical reaction", "None"], correct: 1 },
+        { q: "30. The scientist who gave the mass-energy equivalence equation E=mc² is: | E=mc² సమీకరణాన్ని ఇచ్చిన శాస్త్రవేత్త ఎవరు?", options: ["Newton", "Albert Einstein | ఆల్బర్ట్ ఐన్‌స్టీన్", "Bohr", "Planck"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
